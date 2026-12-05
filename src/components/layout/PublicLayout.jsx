@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { featuredEventBadge } from "../../features/home/mens-day/mensDayNotesData";
+import { featuredEventBadge } from "../../features/home/dsmo/dsmoData";
 const HASH_SCROLL_MAX_ATTEMPTS = 24;
 const HASH_SCROLL_OFFSET = 16;
 
@@ -135,34 +135,20 @@ export default function PublicLayout() {
             <span className="public-updates-title" id="public-updates-title">What’s new</span>
             <div className="public-feature-links">
             <Link
-              className="public-event-link public-feature-link public-feature-link--notes"
+              className="public-event-link public-feature-link public-feature-link--dsmo"
               to={featuredEventBadge.to}
               aria-label={featuredEventBadge.ariaLabel}
               onClick={closeMenu}
             >
-              <svg className="public-feature-note" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M5 4h14v11l-5 5H5V4Z" fill="#fff1a8" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
-                <path d="M14 20v-5h5" fill="#e9d77c" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
-                <path d="M8 9h8M8 12h5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-                <circle cx="12" cy="4" r="1.7" fill="#d43b42" />
+              <svg className="public-feature-ball" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5" stroke="currentColor" strokeWidth="1.6" />
+                <path d="M12 7.5l3.6 2.6-1.4 4.2H9.8L8.4 10.1z" fill="currentColor" />
+                <path d="M12 7.5V3M15.6 10.1l4.3-1.4M14.2 14.3l2.7 3.7M9.8 14.3l-2.7 3.7M8.4 10.1L4.1 8.7" stroke="currentColor" strokeWidth="1.3" />
               </svg>
               <span className="public-event-link__live">
                 {featuredEventBadge.label}
               </span>
             </Link>
-            <NavLink
-              className={({ isActive }) => `public-board-link public-feature-link${isActive ? " is-active" : ""}`}
-              to="/bod"
-              aria-label="Explore the new Board Reveal collection"
-              onClick={closeMenu}
-            >
-              <svg className="public-feature-book" viewBox="0 0 26 24" fill="none" aria-hidden="true">
-                <path d="M13 5C10 2 6 2 2 3v17c4-1 8-1 11 1V5Z" stroke="currentColor" strokeWidth="1.3" />
-                <path className="public-feature-book__leaf" d="M13 5c3-3 7-3 11-2v17c-4-1-8-1-11 1V5Z" fill="currentColor" fillOpacity=".12" stroke="currentColor" strokeWidth="1.3" />
-                <path d="M5 7h5M5 10h5M16 7h5M16 10h5" stroke="currentColor" strokeWidth=".9" />
-              </svg>
-              <span>Board Reveal</span>
-            </NavLink>
             </div>
           </div>
 

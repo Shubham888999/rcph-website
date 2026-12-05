@@ -34,12 +34,12 @@ test("preview skips the greeting and trims long text", () => {
   assert.ok(preview.length <= 141);
 });
 
-test("home page and header point to the Men's Day section", () => {
+test("Men's Day data is kept, but the home page and header moved on to DSMO", () => {
   assert.equal(SECTION_ID, "mens-day");
   assert.equal(featuredEventBadge.label, "Men's Day");
   assert.equal(featuredEventBadge.to, "/#mens-day");
-  assert.match(homePageSource, /<MensDayNotesSection \/>/);
-  assert.match(layoutSource, /mens-day\/mensDayNotesData/);
+  assert.doesNotMatch(homePageSource, /MensDayNotesSection/);
+  assert.doesNotMatch(layoutSource, /mens-day\/mensDayNotesData/);
   assert.match(sectionSource, /id=\{SECTION_ID\}/);
   assert.equal(sectionDetails.lede, undefined, "no intro line under the title");
 });
