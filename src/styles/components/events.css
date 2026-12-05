@@ -179,6 +179,11 @@
   line-height: 1.7;
 }
 
+.event-card-react__description { white-space: pre-line; overflow-wrap: anywhere; }
+.event-card-react__description.is-collapsed { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.event-card-react__more { margin-top: .35rem; padding: .35rem 0; border: 0; border-radius: 0; background: none; color: var(--color-gold-soft); font: inherit; font-size: .85rem; font-weight: 700; letter-spacing: .02em; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.event-card-react__more:focus-visible { outline: 2px solid var(--color-gold-soft); outline-offset: 2px; }
+
 .event-card-react time {
   color: var(--color-text);
   font-weight: 800;
