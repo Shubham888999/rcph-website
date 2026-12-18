@@ -55,12 +55,10 @@
 .charter-film__panel { position: relative; display: flex; align-items: center; gap: 1.75rem; max-height: 100%; outline: none; }
 .charter-film__player { display: block; width: min(400px, calc(100vw - 2rem)); height: min(720px, calc(100dvh - 9rem)); border: 0; border-radius: 0; background: #fff; }
 .charter-film__side { display: flex; flex-direction: column; gap: .75rem; width: 240px; }
-.charter-film__side p { margin: 0; color: #bbb; font-size: .85rem; line-height: 1.6; }
 .charter-film__close { position: fixed; top: 1rem; right: 1rem; width: 44px; height: 44px; border: 1px solid #888; border-radius: 0; color: #fff; background: #111; font-size: 1.5rem; line-height: 1; cursor: pointer; }
 @media (max-width: 760px) {
   .charter-film { padding-top: 4.25rem; }
   .charter-film__player { height: min(720px, calc(100dvh - 10.5rem)); }
   .charter-film__panel { flex-direction: column; gap: .75rem; }
   .charter-film__side { width: min(400px, calc(100vw - 2rem)); }
-  .charter-film__side p { display: none; }
 }

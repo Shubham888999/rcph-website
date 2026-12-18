@@ -44,7 +44,6 @@ function FilmDialog({ onClose }) {
           <a className="charter-day__button charter-day__button--red" href={REEL_URL} target="_blank" rel="noreferrer">
             <InstagramIcon />Open on Instagram
           </a>
-          <p>If the video doesn't play here, this opens it in the Instagram app.</p>
         </div>
       </div>
     </div>,
