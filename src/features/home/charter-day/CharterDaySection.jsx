@@ -69,7 +69,6 @@ export default function CharterDaySection() {
         <span className="charter-day__onair"><i aria-hidden="true" />On Air</span>
         <h2 id="charter-day-title" className="charter-day__title">{sectionDetails.title}</h2>
         <p className="charter-day__subtitle">{sectionDetails.subtitle}</p>
-        <p className="charter-day__lede">{sectionDetails.lede}</p>
         <button type="button" className="charter-day__play" aria-label="Play the film" onClick={() => setOpen(true)}>
           <i aria-hidden="true" />
         </button>
