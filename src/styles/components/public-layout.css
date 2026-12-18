@@ -1183,6 +1183,11 @@
 .public-feature-book { width: 24px; height: 24px; flex: 0 0 24px; overflow: visible; perspective: 80px; }
 .public-feature-book__leaf { transform-box: fill-box; transform-origin: left center; transform: rotateY(-32deg); transition: transform 320ms ease; }
 .public-board-link.is-active { border-color: #f4e4ca; border-left-color: #edbb88; }
+.public-feature-link--onair { gap: .55rem; padding-inline: .8rem; border: 1px solid #ff2a2a; border-radius: 0; color: #ff2a2a; background: #0b0b0b; box-shadow: 0 0 12px rgba(255,42,42,.35); transition: transform 200ms ease,box-shadow 200ms ease; }
+.public-feature-link--onair .public-event-link__live { color: #ff2a2a; font-size: .74rem; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; }
+.public-feature-onair-light { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #ff2a2a; box-shadow: 0 0 8px #ff2a2a; animation: public-onair-blink 1.6s ease-in-out infinite; }
+@keyframes public-onair-blink { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .public-feature-onair-light { animation: none; } }
 .public-feature-link--dsmo { position: relative; gap: .5rem; padding-inline: .75rem .7rem; border: 1px solid rgba(244,247,239,.6); border-radius: 0; color: #f4f7ef; background: repeating-linear-gradient(115deg,#2e6a28 0 12px,#3b7f33 12px 24px); box-shadow: 3px 3px 0 rgba(0,0,0,.4); transition: transform 200ms ease,box-shadow 200ms ease; }
 .public-feature-link--dsmo::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 4px; height: 1px; background: rgba(244,247,239,.5); }
 .public-feature-link--dsmo .public-event-link__live { color: #f4f7ef; font-size: .74rem; font-weight: 900; letter-spacing: .16em; }
@@ -1196,6 +1201,8 @@
   .public-feature-link--notes:hover,
   .public-feature-link--notes:focus-visible { transform: rotate(0deg) translateY(-1px); }
   .public-feature-link--notes:hover .public-feature-note { transform: rotate(-8deg); }
+  .public-feature-link--onair:hover,
+  .public-feature-link--onair:focus-visible { transform: translateY(-1px); box-shadow: 0 0 18px rgba(255,42,42,.55); }
   .public-feature-link--dsmo:hover,
   .public-feature-link--dsmo:focus-visible { transform: translateY(-1px); box-shadow: 4px 4px 0 rgba(0,0,0,.45); }
   .public-feature-link--dsmo:hover .public-feature-ball { transform: rotate(72deg); }

@@ -1,0 +1,66 @@
+/* 12th Charter Day film: black and white photo, red ON AIR type like the film. Sharp corners. */
+@import url("https://fonts.googleapis.com/css2?family=Anton&display=swap");
+
+.charter-day,
+.charter-film { --cd-red: #ff2a2a; }
+
+.charter-day {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  min-height: clamp(560px, 78vh, 680px);
+  padding: clamp(3rem, 7vw, 5rem) 1rem;
+  color: #fff;
+  background: #050505;
+  scroll-margin-top: calc(var(--header-height, 72px) + 1rem);
+}
+.charter-day__photo { position: absolute; inset: 0; background: url("/images/vox26.jpeg") 50% 55% / cover no-repeat; filter: grayscale(1) contrast(1.15) brightness(.5); }
+.charter-day__scan { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .25) 0 2px, transparent 2px 4px), radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, .7) 100%); }
+.charter-day__inner { position: relative; display: flex; flex-direction: column; align-items: center; gap: .9rem; max-width: 760px; text-align: center; }
+
+.charter-day__onair { display: inline-flex; align-items: center; gap: .6rem; padding: .4rem .9rem; border: 2px solid var(--cd-red); color: var(--cd-red); font-size: .85rem; font-weight: 900; letter-spacing: .3em; text-transform: uppercase; box-shadow: 0 0 24px rgba(255, 42, 42, .45); }
+.charter-day__onair i { width: 10px; height: 10px; border-radius: 50%; background: var(--cd-red); box-shadow: 0 0 10px var(--cd-red); animation: charter-day-blink 1.6s ease-in-out infinite; }
+.charter-day__title { margin: 0; font-family: Anton, Impact, "Arial Narrow", sans-serif; font-size: clamp(4rem, 13vw, 7.5rem); font-weight: 400; line-height: .9; letter-spacing: .02em; color: var(--cd-red); text-shadow: 0 0 30px rgba(255, 42, 42, .45); white-space: nowrap; }
+.charter-day__subtitle { margin: 0; font-size: clamp(.8rem, 2vw, 1.1rem); font-weight: 800; letter-spacing: .24em; text-transform: uppercase; }
+.charter-day__lede { margin: 0; max-width: 560px; color: rgba(255, 255, 255, .82); font-size: clamp(.92rem, 1.6vw, 1.02rem); line-height: 1.65; }
+
+.charter-day__play { display: grid; place-items: center; width: 78px; height: 78px; margin-top: .4rem; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .92); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); cursor: pointer; transition: transform 200ms ease; }
+.charter-day__play i { width: 0; height: 0; margin-left: 6px; border-left: 24px solid #111; border-top: 15px solid transparent; border-bottom: 15px solid transparent; }
+.charter-day__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: .3rem; }
+.charter-day__button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 46px; padding: 0 1.15rem; border: 0; border-radius: 0; font: inherit; font-size: .92rem; font-weight: 800; text-decoration: none; cursor: pointer; transition: transform 180ms ease, box-shadow 180ms ease; }
+.charter-day__button--red,
+.charter-day__button--red:visited,
+.charter-day__button--red:hover { color: #fff; background: var(--cd-red); }
+.charter-day__button--ghost,
+.charter-day__button--ghost:visited,
+.charter-day__button--ghost:hover { color: #fff; border: 1.5px solid #fff; background: transparent; }
+.charter-day__ig { width: 18px; height: 18px; flex: 0 0 18px; }
+.charter-day__play:focus-visible, .charter-day__button:focus-visible, .charter-film__close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .charter-day__play:hover { transform: scale(1.06); }
+  .charter-day__button:hover { transform: translateY(-1px); box-shadow: 3px 3px 0 rgba(0, 0, 0, .45); }
+}
+@media (max-width: 480px) {
+  .charter-day__actions { width: 100%; }
+  .charter-day__button { flex: 1 1 100%; }
+  .charter-day__subtitle { letter-spacing: .14em; }
+}
+@media (prefers-reduced-motion: reduce) { .charter-day__onair i { animation: none; } }
+@keyframes charter-day-blink { 50% { opacity: .35; } }
+
+/* Film pop-up */
+.charter-film { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 1rem; background: rgba(0, 0, 0, .88); }
+.charter-film__panel { position: relative; display: flex; align-items: center; gap: 1.75rem; max-height: 100%; outline: none; }
+.charter-film__player { display: block; width: min(400px, calc(100vw - 2rem)); height: min(720px, calc(100dvh - 9rem)); border: 0; border-radius: 0; background: #fff; }
+.charter-film__side { display: flex; flex-direction: column; gap: .75rem; width: 240px; }
+.charter-film__side p { margin: 0; color: #bbb; font-size: .85rem; line-height: 1.6; }
+.charter-film__close { position: fixed; top: 1rem; right: 1rem; width: 44px; height: 44px; border: 1px solid #888; border-radius: 0; color: #fff; background: #111; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+@media (max-width: 760px) {
+  .charter-film { padding-top: 4.25rem; }
+  .charter-film__player { height: min(720px, calc(100dvh - 10.5rem)); }
+  .charter-film__panel { flex-direction: column; gap: .75rem; }
+  .charter-film__side { width: min(400px, calc(100vw - 2rem)); }
+  .charter-film__side p { display: none; }
+}

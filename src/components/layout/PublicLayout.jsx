@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { featuredEventBadge } from "../../features/home/dsmo/dsmoData";
+import { featuredEventBadge } from "../../features/home/charter-day/charterDayData";
 const HASH_SCROLL_MAX_ATTEMPTS = 24;
 const HASH_SCROLL_OFFSET = 16;
 
@@ -135,16 +135,12 @@ export default function PublicLayout() {
             <span className="public-updates-title" id="public-updates-title">What’s new</span>
             <div className="public-feature-links">
             <Link
-              className="public-event-link public-feature-link public-feature-link--dsmo"
+              className="public-event-link public-feature-link public-feature-link--onair"
               to={featuredEventBadge.to}
               aria-label={featuredEventBadge.ariaLabel}
               onClick={closeMenu}
             >
-              <svg className="public-feature-ball" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="12" cy="12" r="9.5" stroke="currentColor" strokeWidth="1.6" />
-                <path d="M12 7.5l3.6 2.6-1.4 4.2H9.8L8.4 10.1z" fill="currentColor" />
-                <path d="M12 7.5V3M15.6 10.1l4.3-1.4M14.2 14.3l2.7 3.7M9.8 14.3l-2.7 3.7M8.4 10.1L4.1 8.7" stroke="currentColor" strokeWidth="1.3" />
-              </svg>
+              <span className="public-feature-onair-light" aria-hidden="true" />
               <span className="public-event-link__live">
                 {featuredEventBadge.label}
               </span>

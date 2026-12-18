@@ -7,7 +7,7 @@ import HomeBoardSection from "../../features/home/HomeBoardSection";
 import HomeJoinCallToAction from "../../features/home/HomeJoinCallToAction";
 import MonthlyHighlight from "../../features/home/MonthlyHighlight";
 import RecruitmentSection from "../../features/home/RecruitmentSection";
-import DsmoHostSection from "../../features/home/dsmo/DsmoHostSection";
+import CharterDaySection from "../../features/home/charter-day/CharterDaySection";
 import "../../styles/components/home.css";
 
 const SHOW_RECRUITMENT_SECTION = true;
@@ -18,7 +18,7 @@ export default function HomePage() {
       <HomeHero />
       <ClubIntroduction />
       {SHOW_RECRUITMENT_SECTION ? <RecruitmentSection /> : null}
-      <DsmoHostSection />
+      <CharterDaySection />
       <MonthlyHighlight />
       <FeaturedProjects />
       <HomeBoardSection />

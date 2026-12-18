@@ -35,13 +35,12 @@ test("Save the dates gives an all-day entry for 9 and 10 January", () => {
   assert.match(ics, /\r\n/);
 });
 
-test("home page shows DSMO and the header has only the DSMO button", () => {
+test("DSMO section is kept for later, while Charter Day has the home page and header", () => {
   assert.equal(SECTION_ID, "dsmo");
   assert.equal(featuredEventBadge.to, "/#dsmo");
-  assert.match(homePageSource, /<DsmoHostSection \/>/);
   assert.match(sectionSource, /id=\{SECTION_ID\}/);
-  assert.match(layoutSource, /home\/dsmo\/dsmoData/);
-  assert.doesNotMatch(layoutSource, /Board Reveal|public-board-link|public-feature-link--notes/);
+  assert.doesNotMatch(homePageSource, /DsmoHostSection/);
+  assert.doesNotMatch(layoutSource, /home\/dsmo\/dsmoData|Board Reveal|public-board-link|public-feature-link--notes/);
 });
 
 test("no long dashes in visible DSMO copy", () => {
