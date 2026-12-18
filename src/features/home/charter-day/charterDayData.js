@@ -13,5 +13,4 @@ export const EMBED_URL = `${REEL_URL}embed/`;
 export const sectionDetails = {
   title: "VOX // '26",
   subtitle: "Installation Film · 12 years of Heritage",
-  lede: "What better way to celebrate RCPH's 12th Charter Day than to rewind to the night it all began for our new team. New Board, fresh beginnings and Heritage in full swing.",
 };

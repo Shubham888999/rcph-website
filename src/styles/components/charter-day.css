@@ -23,7 +23,6 @@
 .charter-day__onair i { width: 10px; height: 10px; border-radius: 50%; background: var(--cd-red); box-shadow: 0 0 10px var(--cd-red); animation: charter-day-blink 1.6s ease-in-out infinite; }
 .charter-day__title { margin: 0; font-family: Anton, Impact, "Arial Narrow", sans-serif; font-size: clamp(4rem, 13vw, 7.5rem); font-weight: 400; line-height: .9; letter-spacing: .02em; color: var(--cd-red); text-shadow: 0 0 30px rgba(255, 42, 42, .45); white-space: nowrap; }
 .charter-day__subtitle { margin: 0; font-size: clamp(.8rem, 2vw, 1.1rem); font-weight: 800; letter-spacing: .24em; text-transform: uppercase; }
-.charter-day__lede { margin: 0; max-width: 560px; color: rgba(255, 255, 255, .82); font-size: clamp(.92rem, 1.6vw, 1.02rem); line-height: 1.65; }
 
 .charter-day__play { display: grid; place-items: center; width: 78px; height: 78px; margin-top: .4rem; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .92); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); cursor: pointer; transition: transform 200ms ease; }
 .charter-day__play i { width: 0; height: 0; margin-left: 6px; border-left: 24px solid #111; border-top: 15px solid transparent; border-bottom: 15px solid transparent; }
