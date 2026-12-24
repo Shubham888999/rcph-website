@@ -62,6 +62,7 @@ const POSITION_PRESETS = Object.freeze([
   ['treasurer', 'Treasurer'],
   ['vice-president', 'Vice President'],
   ['ipp-rrro', 'IPP / RRRO'],
+  ['irro', 'IRRO'],
   ['club-advisor', 'Club Advisor'],
   ['pdd', 'PDD'],
   ['cmd', 'CMD'],

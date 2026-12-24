@@ -44,6 +44,7 @@ const AVENUE_LABELS = Object.freeze({
   CSD: 'Club Service',
   PDD: 'Professional Development',
   RRRO: 'Rotary-Rotaract Relations',
+  IRRO: 'Interact-Rotaract Relations',
   PRO: 'Public Relations',
   DEI: 'Diversity, Equity & Inclusion',
   GBM: 'General Body Meeting',
@@ -56,6 +57,7 @@ const EVENT_AVENUE_ORDER = Object.freeze([
   'CSD',
   'PDD',
   'RRRO',
+  'IRRO',
   'PRO',
   'DEI',
 ]);
@@ -83,6 +85,11 @@ const EVENT_AVENUE_ALIASES = Object.freeze({
   rotaryrotaractrelations: 'RRRO',
   rotaryrotaractrelationsofficer: 'RRRO',
   rotaryrotaractrelationsavenue: 'RRRO',
+
+  irro: 'IRRO',
+  interactrotaractrelations: 'IRRO',
+  interactrotaractrelationsofficer: 'IRRO',
+  interactrotaractrelationsavenue: 'IRRO',
 
   pro: 'PRO',
   publicrelations: 'PRO',

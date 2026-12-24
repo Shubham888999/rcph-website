@@ -22,7 +22,7 @@ function maps(overrides = {}) {
 const active = { uid: 'u1', positionKey: 'cmd', displayTitle: 'Community Service Director', active: true };
 assert.equal(normalizeReportAvenueCode(' cmd '), 'CMD');
 assert.equal(normalizeReportAvenueCode('unknown'), '');
-assert.deepEqual(REPORTABLE_AVENUE_CODES, ['ISD', 'CMD', 'CSD', 'PDD', 'RRRO', 'PRO', 'DEI', 'GBM']);
+assert.deepEqual(REPORTABLE_AVENUE_CODES, ['ISD', 'CMD', 'CSD', 'PDD', 'RRRO', 'IRRO', 'PRO', 'DEI', 'GBM']);
 assert.deepEqual(buildSafeAvenueDirectorRows({ avenueCode: 'CMD', assignments: [active], positionHelpers, ...maps() }), [
   { name: 'Rtr. Director One', positionTitle: 'Community Service Director' },
 ]);

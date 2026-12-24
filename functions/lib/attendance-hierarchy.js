@@ -20,6 +20,7 @@ const POSITION_HIERARCHY = Object.freeze([
   "cwd", "co-cwd",
   "saa", "co-saa",
   "rrro", "co-rrro",
+  "irro", "co-irro",
   "sports-representative", "co-sports-representative",
   "wrwc", "co-wrwc",
   "wr", "co-wr",

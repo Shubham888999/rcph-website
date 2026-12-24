@@ -442,7 +442,7 @@ const downloadBodReportImageHandler = createBodReportImageHttpHandler({
 });
 const DRIVE_UPLOAD_TYPES = new Set(['bod', 'treasury', VISIT_UPLOAD_TYPE]);
 const PROSPECT_CRITERIA = PROSPECT_CRITERIA_V2;
-const PROSPECT_AVENUES = new Set(['ISD', 'CMD', 'CSD', 'PDD', 'RRRO', 'PRO', 'DEI']);
+const PROSPECT_AVENUES = new Set(['ISD', 'CMD', 'CSD', 'PDD', 'RRRO', 'IRRO', 'PRO', 'DEI']);
 const CLUB_SETTINGS_COLLECTION = 'clubSettings';
 const PUBLIC_DASHBOARD_SETTINGS_DOC = 'publicDashboard';
 const CLUB_RANKING_DEFAULT = Object.freeze({

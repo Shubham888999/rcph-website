@@ -29,7 +29,7 @@ if (!process.env.FIRESTORE_EMULATOR_HOST) {
 
 const projectId = process.env.GCLOUD_PROJECT || process.env.FIREBASE_PROJECT_ID || 'rcph-admin-rules-test';
 const rules = fs.readFileSync(path.join(__dirname, '..', '..', 'firestore.rules'), 'utf8');
-const allBodAvenues = ['ISD', 'CMD', 'CSD', 'PDD', 'RRRO', 'PRO', 'DEI', 'CWD', 'SPORTS', 'FINANCE', 'GBM'];
+const allBodAvenues = ['ISD', 'CMD', 'CSD', 'PDD', 'RRRO', 'IRRO', 'PRO', 'DEI', 'CWD', 'SPORTS', 'FINANCE', 'GBM'];
 
 function role(roleName, overrides = {}) {
   return { role: roleName, status: 'approved', active: true, ...overrides };

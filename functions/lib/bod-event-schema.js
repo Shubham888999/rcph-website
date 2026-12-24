@@ -1,6 +1,6 @@
 'use strict';
 
-const BOD_AVENUE_CODES = Object.freeze(['ISD', 'CMD', 'CSD', 'PDD', 'RRRO', 'PRO', 'DEI', 'CWD', 'SPORTS', 'FINANCE', 'GBM']);
+const BOD_AVENUE_CODES = Object.freeze(['ISD', 'CMD', 'CSD', 'PDD', 'RRRO', 'IRRO', 'PRO', 'DEI', 'CWD', 'SPORTS', 'FINANCE', 'GBM']);
 const BOD_AVENUE_CODE_SET = new Set(BOD_AVENUE_CODES);
 const RESERVED_DESCRIPTION_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 const BOD_EVENT_DESCRIPTION_MAX = 2500;

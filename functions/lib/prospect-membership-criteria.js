@@ -4,7 +4,7 @@ const REQUIRED_CONSECUTIVE_ATTENDANCE = 3;
 const CRITERIA_VERSION = 2;
 const LEGACY_REQUIRED_GBM = 2;
 const LEGACY_REQUIRED_AVENUE_EVENTS = 2;
-const PROSPECT_AVENUES = new Set(['ISD', 'CMD', 'CSD', 'PDD', 'RRRO', 'PRO', 'DEI']);
+const PROSPECT_AVENUES = new Set(['ISD', 'CMD', 'CSD', 'PDD', 'RRRO', 'IRRO', 'PRO', 'DEI']);
 
 const PROSPECT_CRITERIA_V2 = Object.freeze({
   criteriaVersion: CRITERIA_VERSION,
