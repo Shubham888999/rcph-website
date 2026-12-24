@@ -6,7 +6,7 @@ const RCPH_ROLES = new Set(["host", "cohost", "collaborator", "participant"]);
 const REPORT_FINANCE_TYPES = new Set(["income", "expense"]);
 const REPORT_IMAGE_MIME_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 export const BOD_MEETING_AVENUE = "BOD";
-export const BOD_SERVICE_AVENUES = ["ISD", "CMD", "CSD", "PDD", "RRRO", "PRO", "DEI", "CWD", "SPORTS", "FINANCE", "GBM"];
+export const BOD_SERVICE_AVENUES = ["ISD", "CMD", "CSD", "PDD", "RRRO", "IRRO", "PRO", "DEI", "CWD", "SPORTS", "FINANCE", "GBM"];
 export const BOD_AVENUES = [...BOD_SERVICE_AVENUES, BOD_MEETING_AVENUE];
 const BOD_AVENUE_LABELS = Object.freeze({
   SPORTS: "Sports",

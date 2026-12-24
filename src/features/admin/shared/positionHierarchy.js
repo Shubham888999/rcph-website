@@ -2,7 +2,7 @@ import { POSITION_CATALOG } from "./positionCatalog.js";
 
 // Committee-approved display order for attendance screens, the member list and
 // attendance exports. Co- positions follow their main position; BOD roles the
-// committee did not list (RRRO, Sports, WRWC, WR) follow SAA.
+// committee did not list (RRRO, IRRO, Sports, WRWC, WR) follow SAA.
 export const POSITION_HIERARCHY = Object.freeze([
   "president", "co-president",
   "secretary", "joint-secretary", "co-secretary",
@@ -22,6 +22,7 @@ export const POSITION_HIERARCHY = Object.freeze([
   "cwd", "co-cwd",
   "saa", "co-saa",
   "rrro", "co-rrro",
+  "irro", "co-irro",
   "sports-representative", "co-sports-representative",
   "wrwc", "co-wrwc",
   "wr", "co-wr",

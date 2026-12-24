@@ -63,6 +63,7 @@ const POSITION_SHORT_LABELS = Object.freeze({
   cwd: "CWD",
   saa: "SAA",
   rrro: "RRRO",
+  irro: "IRRO",
   "sports-representative": "Sports Rep",
   wrwc: "WRWC",
   wr: "WR",

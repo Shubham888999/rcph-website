@@ -13,7 +13,7 @@ export const ADMIN_ROLE_LABELS = Object.freeze({
   [DISTRICT_OFFICIAL_ROLE]: "District Official",
 });
 export const ATTENDANCE_VALUES = [true, false, "NA", "NULL"];
-export const AVENUES = ["ISD", "CMD", "CSD", "PDD", "RRRO", "PRO", "DEI", "GBM"];
+export const AVENUES = ["ISD", "CMD", "CSD", "PDD", "RRRO", "IRRO", "PRO", "DEI", "GBM"];
 export const LOCK_KEYS = [
   "attendance",
   "bodAttendance",

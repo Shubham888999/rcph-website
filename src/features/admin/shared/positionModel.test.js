@@ -4,7 +4,7 @@ import { POSITION_CATALOG, POSITION_GROUPS } from "./positionCatalog.js";
 import { applyPositionRole, buildJointConfirmationPayload, deriveEffectiveRole, effectiveRoleForPosition, extractJointPositionConflict, filterPositionCatalog, groupedPositionOptions, hasResolutionVoterPosition, initializePositionSelection, isResolutionVoterPosition, normalizePositionSelection, validatePositionRole } from "./positionModel.js";
 
 test("canonical options retain deterministic server catalog order", () => {
-  assert.equal(POSITION_CATALOG.length, 42);
+  assert.equal(POSITION_CATALOG.length, 44);
   assert.deepEqual(POSITION_CATALOG.slice(0, 3).map((item) => item.key), ["president", "immediate-past-president", "vice-president"]);
   assert.equal(POSITION_CATALOG.at(-1).key, "co-mdo");
   assert.deepEqual(POSITION_GROUPS.map((group) => group.label), ["Admin Positions", "BOD Positions", "Co-Admin Positions", "Co-BOD Positions"]);

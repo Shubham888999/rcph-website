@@ -211,12 +211,13 @@ test("CWD and Phase 5 reporting avenues are available without removing existing 
   assert.ok(REPORTING_WINDOW_AVENUE_OPTIONS.includes("Sports"));
   assert.ok(REPORTING_WINDOW_AVENUE_OPTIONS.includes("Finance"));
   assert.ok(REPORTING_WINDOW_AVENUE_OPTIONS.includes("BOD Meeting"));
-  assert.deepEqual(REPORTING_WINDOW_AVENUE_OPTIONS.slice(0, 8), [
+  assert.deepEqual(REPORTING_WINDOW_AVENUE_OPTIONS.slice(0, 9), [
     "ISD",
     "CMD",
     "CSD",
     "PDD",
     "RRRO",
+    "IRRO",
     "PRO",
     "DEI",
     "GBM",
