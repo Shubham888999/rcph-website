@@ -2,7 +2,7 @@
 
 const { formatRotaractorName, stripRotaractorPrefix } = require('./member-name');
 
-const REPORTABLE_AVENUE_CODES = Object.freeze(['ISD', 'CMD', 'CSD', 'PDD', 'RRRO', 'PRO', 'DEI', 'GBM']);
+const REPORTABLE_AVENUE_CODES = Object.freeze(['ISD', 'CMD', 'CSD', 'PDD', 'RRRO', 'IRRO', 'PRO', 'DEI', 'GBM']);
 const REPORTABLE_AVENUE_SET = new Set(REPORTABLE_AVENUE_CODES);
 const BOD_TOOL_ROLES = new Set(['bod', 'admin', 'president']);
 const REPORT_AVENUE_POSITION_KEYS = Object.freeze({
@@ -11,6 +11,7 @@ const REPORT_AVENUE_POSITION_KEYS = Object.freeze({
   CSD: Object.freeze(['csd', 'co-csd']),
   PDD: Object.freeze(['pdd', 'co-pdd']),
   RRRO: Object.freeze(['rrro', 'co-rrro']),
+  IRRO: Object.freeze(['irro', 'co-irro']),
   PRO: Object.freeze(['pro', 'co-pro']),
   DEI: Object.freeze(['dei', 'co-dei']),
   GBM: Object.freeze([]),
@@ -21,6 +22,7 @@ const REPORT_AVENUE_TITLE_ALIASES = Object.freeze({
   CSD: Object.freeze(['csd', 'club service']),
   PDD: Object.freeze(['pdd', 'professional development']),
   RRRO: Object.freeze(['rrro', 'rotary rotaract relations', 'rotary rotaract relation']),
+  IRRO: Object.freeze(['irro', 'interact rotaract relations', 'interact rotaract relation']),
   PRO: Object.freeze(['pro', 'public relations']),
   DEI: Object.freeze(['dei', 'diversity equity inclusion', 'diversity equity and inclusion']),
   GBM: Object.freeze(['gbm', 'general body meeting']),

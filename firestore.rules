@@ -163,7 +163,7 @@ function isFineLinkedTreasury(data) {
     }
 
     function validBodAvenueCodes() {
-      return ['ISD', 'CMD', 'CSD', 'PDD', 'RRRO', 'PRO', 'DEI', 'CWD', 'SPORTS', 'FINANCE', 'GBM'];
+      return ['ISD', 'CMD', 'CSD', 'PDD', 'RRRO', 'IRRO', 'PRO', 'DEI', 'CWD', 'SPORTS', 'FINANCE', 'GBM'];
     }
 
     function validBodAvenueDescriptionValue(descriptions, code) {
@@ -182,6 +182,7 @@ function isFineLinkedTreasury(data) {
         && validBodAvenueDescriptionValue(data.avenueDescriptions, 'CSD')
         && validBodAvenueDescriptionValue(data.avenueDescriptions, 'PDD')
         && validBodAvenueDescriptionValue(data.avenueDescriptions, 'RRRO')
+        && validBodAvenueDescriptionValue(data.avenueDescriptions, 'IRRO')
         && validBodAvenueDescriptionValue(data.avenueDescriptions, 'PRO')
         && validBodAvenueDescriptionValue(data.avenueDescriptions, 'DEI')
         && validBodAvenueDescriptionValue(data.avenueDescriptions, 'GBM');
