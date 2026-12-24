@@ -48,6 +48,7 @@ export const DEFAULT_BOD_POSITION_PRESETS = Object.freeze([
   { key: "treasurer", label: "Treasurer" },
   { key: "vice-president", label: "Vice President" },
   { key: "ipp-rrro", label: "IPP / RRRO" },
+  { key: "irro", label: "IRRO" },
   { key: "club-advisor", label: "Club Advisor" },
   { key: "pdd", label: "PDD" },
   { key: "cmd", label: "CMD" },

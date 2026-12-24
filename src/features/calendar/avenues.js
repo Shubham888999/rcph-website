@@ -6,6 +6,7 @@ export const AVENUES = Object.freeze([
   { code: "CSD", label: "Club Service Avenue", color: "#9b59b6" },
   { code: "PDD", label: "Professional Development Avenue", color: "#e74c3c" },
   { code: "RRRO", label: "Rotary Rotaract Relations Avenue", color: "#27ae60" },
+  { code: "IRRO", label: "Interact Rotaract Relations Avenue", color: "#e84393" },
   { code: "PRO", label: "Public Relations Avenue", color: "#f1c40f" },
   { code: "DEI", label: "Diversity, Equity & Inclusion Avenue", color: "#95a5a6" },
   { code: "GBM", label: "General Body Meeting", color: "#d35400" },
