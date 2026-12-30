@@ -461,6 +461,50 @@ function presentationBodMeeting(event) {
   };
 }
 
+// Avenues whose directors are exactly the same people share one report
+// section, so an event tagged with several of them is listed once.
+function directorNameKey(directors) {
+  const names = unique((directors || []).map((item) => cleanText(item?.name, 160).toLowerCase()).filter(Boolean)).sort();
+  return names.join("|");
+}
+
+export function clusterAvenuesBySharedDirectors(avenueCodes, directorMap) {
+  const clusters = [];
+  const byKey = new Map();
+  for (const code of avenueCodes) {
+    const key = directorNameKey(directorMap?.get(code));
+    if (key && byKey.has(key)) {
+      byKey.get(key).push(code);
+      continue;
+    }
+    const cluster = [code];
+    clusters.push(cluster);
+    if (key) byKey.set(key, cluster);
+  }
+  return clusters;
+}
+
+function mergedAvenueLabel(codes) {
+  const names = codes.map((code) => (getBodAvenueLabel(code) || code).replace(/\s+Avenue$/i, ""));
+  const joined = names.length > 2 ? `${names.slice(0, -1).join(", ")} & ${names.at(-1)}` : names.join(" & ");
+  return `${joined} Avenue`;
+}
+
+function mergedPresentationEvent(event, clusterCodes) {
+  const codes = clusterCodes.filter((code) => event.avenues.includes(code));
+  const base = presentationEvent(event, codes[0]);
+  const descriptions = codes.map((code) => ({
+    code,
+    description: cleanText(getEventDescriptionForAvenue(event, code), 2500) || "Not available",
+  }));
+  const distinct = unique(descriptions.map((item) => item.description));
+  return {
+    ...base,
+    reportAvenueCodes: codes,
+    ...(distinct.length > 1 ? { avenueDescriptions: descriptions } : {}),
+  };
+}
+
 function monthTotalsForEvents(events, selectedMonths) {
   return selectedMonths
     .map((month) => {
@@ -570,19 +614,23 @@ export function buildBodAvenueReportModel(options = {}) {
   const firstMonthTotals = monthTotals.find((month) => month.month === selectedMonths[0]);
   const groups = [];
   const avenueGroups = [];
-  for (const avenueCode of selectedAvenueCodes) {
-    const avenueDirectors = directorMap.get(avenueCode) || [];
+  for (const cluster of clusterAvenuesBySharedDirectors(selectedAvenueCodes, directorMap)) {
+    const merged = cluster.length > 1;
+    const sectionCode = cluster.join("+");
+    const sectionLabel = merged ? mergedAvenueLabel(cluster) : getBodAvenueLabel(cluster[0]);
+    const avenueDirectors = merged ? cluster.flatMap((code) => directorMap.get(code) || []) : (directorMap.get(cluster[0]) || []);
     const avenueDirectorLines = directorLines(avenueDirectors);
     const avenueDirectorText = directorTextFromLines(avenueDirectorLines);
     const avenueMonths = [];
     for (const month of selectedMonths) {
       const groupEvents = chosen
-        .filter((event) => event.startDate.startsWith(`${month}-`) && event.avenues.includes(avenueCode))
-        .map((event) => presentationEvent(event, avenueCode));
+        .filter((event) => event.startDate.startsWith(`${month}-`) && cluster.some((code) => event.avenues.includes(code)))
+        .map((event) => (merged ? mergedPresentationEvent(event, cluster) : presentationEvent(event, cluster[0])));
       if (!groupEvents.length) continue;
       const monthGroup = {
-        avenueCode,
-        avenueLabel: getBodAvenueLabel(avenueCode),
+        avenueCode: sectionCode,
+        avenueLabel: sectionLabel,
+        ...(merged ? { avenueCodes: cluster.slice() } : {}),
         month,
         monthLabel: formatBodReportMonth(month),
         directors: avenueDirectors,
@@ -598,8 +646,9 @@ export function buildBodAvenueReportModel(options = {}) {
     }
     if (avenueMonths.length) {
       avenueGroups.push({
-        avenueCode,
-        avenueLabel: getBodAvenueLabel(avenueCode),
+        avenueCode: sectionCode,
+        avenueLabel: sectionLabel,
+        ...(merged ? { avenueCodes: cluster.slice() } : {}),
         directors: avenueDirectors,
         directorLines: avenueDirectorLines,
         directorText: avenueDirectorText,

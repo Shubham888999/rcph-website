@@ -531,13 +531,24 @@ function wrapLabeledValue(label, value, maxWidth, size, fontFamily, max = 2500) 
   ];
 }
 
-function eventDescriptionBlockLines(event, maxWidth, size, fontFamily) {
+function eventDescriptionTextLines(event, maxWidth, size, fontFamily) {
+  const perAvenue = (Array.isArray(event?.avenueDescriptions) ? event.avenueDescriptions : [])
+    .filter((item) => normalizedLine(item?.code, 20));
+  if (perAvenue.length > 1) {
+    return perAvenue.flatMap((item, index) => [
+      ...(index ? [""] : []),
+      ...wrapLabeledValue(`${normalizedLine(item.code, 20)}:`, item.description, maxWidth, size, fontFamily, 2500),
+    ]);
+  }
   const description =
     normalizedLine(event?.description || "Not available", 2500)
     || "Not available";
+  return wrapText(description, maxWidth, size, fontFamily);
+}
 
+function eventDescriptionBlockLines(event, maxWidth, size, fontFamily) {
   return [
-    ...wrapText(description, maxWidth, size, fontFamily),
+    ...eventDescriptionTextLines(event, maxWidth, size, fontFamily),
     ...wrapLabeledValue(
       "Host:",
       normalizedLine(event?.hostClub, 180) || "Not available",
@@ -566,13 +577,29 @@ function eventNameBlockLines(event, maxWidth, size, fontFamily) {
   );
 
   const grouped = groupBodFocusAreasForReport(event?.focusAreas);
+  const avenueCodes = (Array.isArray(event?.reportAvenueCodes) ? event.reportAvenueCodes : [])
+    .map((code) => normalizedLine(code, 20))
+    .filter(Boolean);
 
-  if (!grouped.focusAreasText && !grouped.chaptersText) {
+  if (!grouped.focusAreasText && !grouped.chaptersText && !avenueCodes.length) {
     return lines;
   }
 
   // Two blank lines between the event name and reporting classification.
   lines.push("", "");
+
+  if (avenueCodes.length) {
+    lines.push(
+      ...wrapLabeledValue(
+        avenueCodes.length > 1 ? "Avenues:" : "Avenue:",
+        avenueCodes.join(", "),
+        maxWidth,
+        size,
+        fontFamily,
+        200,
+      ),
+    );
+  }
 
   if (grouped.focusAreasText) {
     lines.push(
